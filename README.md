@@ -35,7 +35,31 @@ A full-stack smart daily productivity platform — tasks, rich notes, Pomodoro f
 
 > Hosted on Render's free tier — the API sleeps after 15 minutes idle, so the **first request can take ~50 seconds** to wake it up.
 
-<!-- SCREENSHOTS -->
+## 🎬 Demo
+
+<p align="center">
+  <a href="docs/demo/TASKFLOW--demo.mp4"><img src="docs/demo/TASKFLOW--demo.gif" width="800" alt="TaskFlow walkthrough: creating tasks with priorities and tags, the dashboard, a Pomodoro focus session, a rich-text note, calendar, goals, analytics and reminders" /></a>
+  <br/><sub>Real recording of the app running locally (fresh account, local MongoDB). <a href="docs/demo/TASKFLOW--demo.mp4">Watch the MP4</a>.</sub>
+</p>
+
+## 📸 Screenshots
+
+| Dashboard | Tasks |
+|---|---|
+| ![Dashboard](docs/screenshots/desktop-dashboard.png) | ![Tasks with priorities and tags](docs/screenshots/desktop-tasks.png) |
+| **Focus (Pomodoro)** | **Notes** |
+| ![Pomodoro focus timer](docs/screenshots/desktop-focus-pomodoro.png) | ![Rich-text notes](docs/screenshots/desktop-notes.png) |
+| **Calendar** | **Analytics** |
+| ![Calendar](docs/screenshots/desktop-calendar.png) | ![Analytics](docs/screenshots/desktop-analytics.png) |
+| **Goals** | **Reminders** |
+| ![Goals](docs/screenshots/desktop-goals.png) | ![Reminders](docs/screenshots/desktop-reminders.png) |
+
+| Mobile — dashboard | Mobile — tasks |
+|---|---|
+| <img src="docs/screenshots/mobile-dashboard.png" width="260" alt="Mobile dashboard" /> | <img src="docs/screenshots/mobile-tasks.png" width="260" alt="Mobile tasks" /> |
+
+> Captured with Playwright (1440×900 desktop, 390×844 mobile). Email reminders need `RESEND_API_KEY` + `EMAIL_FROM`; without them the API runs normally and records reminder emails as `not_configured`. Redis is optional (a MongoDB poller is used instead).
+
 
 ## ✨ Features
 
@@ -139,7 +163,7 @@ cd TASKFLOW-
 # API
 cd server
 npm install
-Copy-Item .env.example .env   # then fill in MONGODB_URI, JWT_SECRET, RESEND_API_KEY, EMAIL_FROM
+Copy-Item .env.example .env   # set MONGODB_URI + JWT_SECRET (RESEND_API_KEY/EMAIL_FROM optional, for email)
 npm run dev                   # http://localhost:4000
 
 # Web (new window)
